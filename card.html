@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A Letter For You · Merry Christmas</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --paper:#f4ecdc;
+  --ink:#604b3c;
+  --gold:#a9824c;
+  --red:#923d43;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#25354a 0%,#111e30 48%,#050b15 100%);
+  font-family:Georgia,"Times New Roman",serif;
+  color:#fff;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(220,190,135,.1),transparent 30%),
+    radial-gradient(circle at 80% 70%,rgba(140,180,220,.1),transparent 35%);
+}
+
+body:after{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  pointer-events:none;
+  z-index:10;
+  opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.snow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+
+.snow i{
+  position:absolute;
+  top:-15px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#fff;
+  opacity:.5;
+  box-shadow:0 0 8px #fff;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translate3d(30px,110vh,0)}
+}
+
+.header{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:35px 15px 0;
+}
+
+.header .eyebrow{
+  color:#d9bd8d;
+  font-size:10px;
+  letter-spacing:6px;
+}
+
+.header h1{
+  margin-top:12px;
+  font-weight:normal;
+  font-style:italic;
+  font-size:clamp(27px,4vw,43px);
+  color:#f0dfbd;
+  text-shadow:0 0 20px #d9bd8d55;
+}
+
+.header p{
+  margin-top:10px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#a9b4c1;
+}
+
+.stage{
+  position:relative;
+  z-index:2;
+  min-height:calc(100vh - 125px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px 15px 75px;
+}
+
+.book-scene{
+  perspective:1800px;
+  width:min(850px,92vw);
+  height:clamp(350px,57vh,510px);
+  position:relative;
+  filter:drop-shadow(0 30px 45px rgba(0,0,0,.45));
+}
+
+.book{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+}
+
+.spread{
+  position:absolute;
+  inset:0;
+  display:flex;
+  overflow:hidden;
+  border-radius:5px 10px 10px 5px;
+  background:var(--paper);
+  box-shadow:inset 0 0 30px #8d72501a;
+}
+
+.page{
+  position:relative;
+  width:50%;
+  height:100%;
+  padding:clamp(20px,4vw,55px);
+  color:var(--ink);
+  background:
+    linear-gradient(90deg,rgba(155,120,80,.05),transparent 18%),
+    var(--paper);
+}
+
+.page.left{
+  border-right:1px solid #cdbd9e;
+  box-shadow:inset -8px 0 15px rgba(80,55,30,.07);
+}
+
+.page.right{
+  box-shadow:inset 8px 0 15px rgba(80,55,30,.07);
+}
+
+.page:before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(169,130,76,.23);
+  pointer-events:none;
+}
+
+.page-content{
+  position:relative;
+  z-index:1;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.cover{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  transition:transform 1.7s cubic-bezier(.68,-.08,.24,1.08);
+}
+
+.book.open .cover{
+  transform:rotateY(-180deg);
+}
+
+.cover-face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:5px 10px 10px 5px;
+  overflow:hidden;
+}
+
+.cover-front{
+  background:
+    radial-gradient(circle at 50% 40%,rgba(255,220,158,.14),transparent 40%),
+    linear-gradient(135deg,#81333b,#51232b 50%,#742f39);
+  border:5px solid #b18b57;
+  box-shadow:inset 0 0 0 2px rgba(255,235,190,.2);
+  color:#f3dfb8;
+}
+
+.cover-front:before{
+  content:"";
+  position:absolute;
+  inset:17px;
+  border:1px solid rgba(239,210,156,.6);
+}
+
+.cover-front:after{
+  content:"";
+  position:absolute;
+  inset:25px;
+  border:1px solid rgba(239,210,156,.18);
+}
+
+.cover-design{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+}
+
+.cover-star{
+  font-size:48px;
+  color:#f7dfaa;
+  text-shadow:0 0 25px #ffe2a3;
+  margin-bottom:24px;
+  animation:starPulse 3s infinite;
+}
+
+@keyframes starPulse{
+  50%{transform:scale(1.12);text-shadow:0 0 35px #ffe2a3}
+}
+
+.cover-small{
+  font-size:10px;
+  letter-spacing:6px;
+  color:#e8c991;
+}
+
+.cover-title{
+  font-size:clamp(34px,6vw,60px);
+  font-style:italic;
+  font-weight:normal;
+  margin:18px 0;
+  text-shadow:0 3px 15px #0003;
+}
+
+.cover-line{
+  width:70px;
+  height:1px;
+  background:#d9b777;
+  margin:8px 0 20px;
+}
+
+.cover-sub{
+  font-size:12px;
+  letter-spacing:4px;
+  color:#e7d4b1;
+}
+
+.cover-inside{
+  transform:rotateY(180deg);
+  background:linear-gradient(110deg,#e5d6bc,#f2e8d5);
+  border:5px solid #b18b57;
+}
+
+.inside-decoration{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#866b4b;
+  text-align:center;
+  padding:25px;
+}
+
+.inside-decoration .ornament{
+  font-size:42px;
+  margin-bottom:25px;
+}
+
+.inside-decoration h2{
+  font-weight:normal;
+  font-style:italic;
+  font-size:32px;
+}
+
+.inside-decoration p{
+  margin-top:15px;
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.inside-decoration .small-line{
+  width:55px;
+  height:1px;
+  background:#b58e56;
+  margin:20px auto;
+}
+
+.card-label{
+  font-size:9px;
+  letter-spacing:4px;
+  color:#a47c4a;
+  margin-bottom:20px;
+}
+
+.card-title{
+  font-size:clamp(23px,3vw,32px);
+  font-weight:normal;
+  font-style:italic;
+  color:#754b3a;
+  margin-bottom:16px;
+}
+
+.card-date{
+  font-size:10px;
+  letter-spacing:3px;
+  color:#ad8b65;
+}
+
+.page-rule{
+  width:45px;
+  height:1px;
+  background:#c4a575;
+  margin:22px auto;
+}
+
+.page-message{
+  font-family:"Palatino Linotype",Georgia,serif;
+  font-size:clamp(12px,1.5vw,15px);
+  line-height:2.15;
+  text-align:left;
+  color:#655044;
+}
+
+.page-message p{
+  margin-bottom:12px;
+}
+
+.signature{
+  margin-top:20px;
+  align-self:flex-end;
+  text-align:right;
+  color:#945c4c;
+  font-style:italic;
+  font-size:20px;
+}
+
+.signature small{
+  display:block;
+  margin-top:8px;
+  color:#a88b69;
+  font-size:10px;
+  letter-spacing:2px;
+  font-style:normal;
+}
+
+.cover-hint{
+  position:absolute;
+  bottom:24px;
+  width:100%;
+  text-align:center;
+  color:#e5cda5;
+  font-size:9px;
+  letter-spacing:4px;
+  z-index:1;
+}
+
+.open-btn{
+  margin-top:32px;
+  position:relative;
+  z-index:7;
+  border:1px solid rgba(219,187,129,.65);
+  background:rgba(255,255,255,.045);
+  color:#ead6b3;
+  border-radius:30px;
+  padding:13px 38px;
+  letter-spacing:4px;
+  font-size:11px;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.open-btn:hover{
+  background:#d4b47722;
+  box-shadow:0 0 25px #d4b47755;
+  transform:translateY(-3px);
+}
+
+.open-btn:disabled{
+  opacity:.4;
+  cursor:default;
+  transform:none;
+}
+
+.back-btn{
+  position:fixed;
+  left:25px;
+  top:25px;
+  z-index:20;
+  padding:10px 17px;
+  color:#e1d0b0;
+  border:1px solid #d8bd8b55;
+  background:#0b172788;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:2px;
+  backdrop-filter:blur(8px);
+}
+
+.footer{
+  position:fixed;
+  bottom:18px;
+  left:0;
+  width:100%;
+  text-align:center;
+  z-index:2;
+  color:#8794a3;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.music{
+  position:fixed;
+  right:25px;
+  top:25px;
+  z-index:20;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid #d8bd8b55;
+  color:#e1d0b0;
+  background:#0b172788;
+  cursor:pointer;
+  font-size:17px;
+}
+
+.music.playing{
+  animation:musicRotate 5s linear infinite;
+}
+
+@keyframes musicRotate{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+@media(max-width:600px){
+  .header{padding-top:65px}
+  .header .eyebrow{letter-spacing:3px;font-size:9px}
+  .header h1{font-size:30px}
+  .header p{font-size:8px;letter-spacing:2px}
+  .stage{padding:25px 8px 65px}
+  .book-scene{width:94vw;height:clamp(330px,53vh,440px)}
+  .page{padding:18px 14px}
+  .page:before{inset:7px}
+  .card-label{font-size:7px;letter-spacing:2px;margin-bottom:12px}
+  .card-title{font-size:21px}
+  .page-message{font-size:11px;line-height:1.85}
+  .page-message p{margin-bottom:9px}
+  .signature{font-size:16px;margin-top:12px}
+  .cover-title{font-size:35px}
+  .cover-small{font-size:8px;letter-spacing:3px}
+  .cover-sub{font-size:9px;letter-spacing:2px}
+  .cover-star{font-size:35px}
+  .open-btn{margin-top:24px;padding:12px 30px}
+  .back-btn{left:12px;top:13px}
+  .music{right:12px;top:13px}
+}
+
+@media(max-height:650px){
+  .header{padding-top:12px}
+  .header h1{font-size:27px;margin-top:5px}
+  .header p{margin-top:4px}
+  .stage{min-height:auto;padding:15px 10px 50px}
+  .book-scene{height:clamp(280px,58vh,400px)}
+  .open-btn{margin-top:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<a class="back-btn" href="index.html">← 返回圣诞树</a>
+
+<button class="music" id="musicBtn" aria-label="音乐开关">♫</button>
+
+<audio id="bgm" src="./crt.mp3" loop preload="auto"></audio>
+
+<header class="header">
+  <div class="eyebrow">✦ &nbsp; A SPECIAL CHRISTMAS GIFT &nbsp; ✦</div>
+  <h1>A Letter For You</h1>
+  <p>SOME WORDS, JUST FOR YOU</p>
+</header>
+
+<main class="stage">
+
+  <div class="book-scene">
+    <div class="book" id="book">
+
+      <!-- 贺卡内页 -->
+      <div class="spread">
+
+        <section class="page left">
+          <div class="page-content">
+            <div class="inside-decoration">
+              <div class="ornament">✦</div>
+              <h2>With Love</h2>
+              <div class="small-line"></div>
+              <p>EVERY MOMENT WITH YOU</p>
+              <p>IS A LITTLE CHRISTMAS MIRACLE.</p>
+              <div class="small-line"></div>
+              <div style="font-size:18px;color:#b38a55">♥</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page right">
+          <div class="page-content">
+
+            <div class="card-label">✦ &nbsp; MERRY CHRISTMAS &nbsp; ✦</div>
+
+            <h2 class="card-title" id="cardTitle">To My Dearest</h2>
+
+            <div class="card-date">DECEMBER 25 · 2026</div>
+
+            <div class="page-rule"></div>
+
+            <div class="page-message" id="message">
+              <p>亲爱的你：</p>
+              <p>在这个充满星光的冬天，我想把一份特别的礼物送给你。</p>
+              <p>希望这个圣诞节，能给你带来温暖与快乐。</p>
+            </div>
+
+            <div class="signature" id="signature">
+              Love You ♥
+              <small>ALWAYS & FOREVER</small>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 可翻动封面 -->
+      <div class="cover" id="cover">
+
+        <div class="cover-face cover-front">
+          <div class="cover-design">
+            <div class="cover-star">✧</div>
+            <div class="cover-small">A LITTLE GIFT FOR YOU</div>
+            <h2 class="cover-title">Merry Christmas</h2>
+            <div class="cover-line"></div>
+            <div class="cover-sub">OPEN MY HEART</div>
+          </div>
+          <div class="cover-hint">✦ &nbsp; CLICK TO OPEN &nbsp; ✦</div>
+        </div>
+
+        <div class="cover-face cover-inside">
+          <div class="inside-decoration">
+            <div class="ornament">❧</div>
+            <h2>For You</h2>
+            <div class="small-line"></div>
+            <p>MADE WITH LOVE</p>
+            <div class="small-line"></div>
+            <div style="font-size:18px">♥</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <button class="open-btn" id="openBtn">打开这份心意</button>
+
+</main>
+
+<footer class="footer">
+  ✦ &nbsp; MAY YOUR DAYS BE FILLED WITH LOVE &nbsp; ✦
+</footer>
+
+<script>
+(() => {
+'use strict';
+
+// ==============================
+// 1. 获取礼物类型
+// ==============================
+
+const params = new URLSearchParams(location.search);
+const gift = params.get('gift') || 'love';
+
+// ==============================
+// 2. 三份礼物的专属祝福
+// ==============================
+
+const content = {
+  love: {
+    title: 'To My Dearest',
+    paragraphs: [
+      '亲爱的你：',
+      '在这个充满星光的冬天，我想把最特别的礼物送给你。',
+      '其实，比起圣诞树上的星星，比起夜空中的烟火，我更庆幸的是，在茫茫人海中遇见了你。',
+      '希望以后的每一个冬天，都有你在身边。一起看雪，一起过圣诞，一起把平凡的日子过成浪漫的故事。'
+    ],
+    signature: 'Love You ♥',
+    sub: 'ALWAYS & FOREVER'
+  },
+
+  wish: {
+    title: 'My Christmas Wish',
+    paragraphs: [
+      '亲爱的你：',
+      '圣诞老人问我，今年最想收到什么礼物。',
+      '我想了很久，发现其实没有什么比你更珍贵。',
+      '愿你每天都有好心情，愿你的每一个愿望都能慢慢实现，也愿我们能一起走过更多个春夏秋冬。',
+      '这是我今年最认真许下的愿望。'
+    ],
+    signature: 'My Best Wish ♥',
+    sub: 'JUST FOR YOU'
+  },
+
+  forever: {
+    title: 'To Our Future',
+    paragraphs: [
+      '亲爱的你：',
+      '如果时间可以把每个美好的瞬间都收藏起来，我想把和你在一起的每一天都珍藏。',
+      '未来还有很多个圣诞节，很多场雪，很多次日落和日出。',
+      '希望以后每一次回头，都能看见你在身边。愿我们一直有分享生活的热情，也一直有相互奔赴的勇气。',
+      '未来的每个冬天，都想和你一起度过。'
+    ],
+    signature: 'Forever Yours ♥',
+    sub: 'TO OUR TOMORROW'
+  }
+};
+
+const selected = content[gift] || content.love;
+
+// ==============================
+// 3. 渲染贺卡文字
+// ==============================
+
+document.getElementById('cardTitle').textContent = selected.title;
+
+document.getElementById('signature').innerHTML =
+  selected.signature + '<small>' + selected.sub + '</small>';
+
+const message = document.getElementById('message');
+
+message.innerHTML = '';
+
+selected.paragraphs.forEach(text => {
+  const p = document.createElement('p');
+  p.textContent = text;
+  message.appendChild(p);
+});
+
+// ==============================
+// 4. 贺卡翻页动画
+// ==============================
+
+const book = document.getElementById('book');
+const openBtn = document.getElementById('openBtn');
+const cover = document.getElementById('cover');
+
+let opened = false;
+
+openBtn.addEventListener('click', async () => {
+
+  // 第一次点击时启动音乐
+  if (bgm.paused && musicEnabled) {
+    await playMusic();
+  }
+
+  if (opened) {
+    location.href = 'index.html';
+    return;
+  }
+
+  opened = true;
+
+  book.classList.add('open');
+
+  openBtn.disabled = true;
+  openBtn.textContent = '正在打开这份心意…';
+
+  setTimeout(() => {
+    openBtn.disabled = false;
+    openBtn.textContent = '♥ 这份心意，送给你';
+  }, 1900);
+});
+
+// 点击封面也能翻页
+cover.addEventListener('click', () => {
+  if (!opened) {
+    openBtn.click();
+  }
+});
+
+// ==============================
+// 5. 背景雪花
+// ==============================
+
+const snow = document.getElementById('snow');
+
+for (let i = 0; i < 55; i++) {
+
+  const flake = document.createElement('i');
+
+  const size = 2 + Math.random() * 3;
+
+  flake.style.width = size + 'px';
+  flake.style.height = size + 'px';
+
+  flake.style.left = Math.random() * 100 + '%';
+
+  flake.style.animationDuration =
+    (7 + Math.random() * 12) + 's';
+
+  flake.style.animationDelay =
+    (-Math.random() * 18) + 's';
+
+  snow.appendChild(flake);
+}
+
+// ==============================
+// 6. 背景音乐系统
+// ==============================
+
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+
+let musicEnabled = sessionStorage.getItem('christmasMusic') !== 'off';
+
+function updateMusicButton() {
+
+  const playing = !bgm.paused;
+
+  musicBtn.textContent = playing ? '♫' : '♪';
+
+  musicBtn.classList.toggle('playing', playing);
+}
+
+// 播放音乐
+async function playMusic() {
+
+  if (!musicEnabled) return;
+
+  try {
+
+    await bgm.play();
+
+    sessionStorage.setItem('christmasMusic', 'on');
+
+    updateMusicButton();
+
+  } catch (error) {
+
+    console.log('浏览器阻止了自动播放，请点击页面开启音乐');
+
+    updateMusicButton();
+  }
+}
+
+// 页面加载后尝试自动播放
+window.addEventListener('load', () => {
+  playMusic();
+});
+
+// 用户第一次交互时尝试播放
+function firstInteraction() {
+
+  if (bgm.paused && musicEnabled) {
+    playMusic();
+  }
+
+  document.removeEventListener('pointerdown', firstInteraction);
+  document.removeEventListener('keydown', firstInteraction);
+}
+
+document.addEventListener('pointerdown', firstInteraction);
+document.addEventListener('keydown', firstInteraction);
+
+// 音乐按钮
+musicBtn.addEventListener('click', async (event) => {
+
+  event.stopPropagation();
+
+  if (bgm.paused) {
+
+    musicEnabled = true;
+
+    await playMusic();
+
+  } else {
+
+    musicEnabled = false;
+
+    bgm.pause();
+
+    sessionStorage.setItem('christmasMusic', 'off');
+
+    updateMusicButton();
+  }
+});
+
+// 监听播放状态
+bgm.addEventListener('play', updateMusicButton);
+bgm.addEventListener('pause', updateMusicButton);
+
+// 页面切换时不主动暂停音乐
+// 允许浏览器在支持的情况下延续播放
+
+})();
+</script>
+
+</body>
+</html>
